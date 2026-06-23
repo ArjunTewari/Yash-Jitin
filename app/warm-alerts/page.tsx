@@ -54,12 +54,12 @@ export default function WarmAlertsPage() {
   const newCount = warmAlerts.filter((a) => statuses[a.id] === 'new').length
 
   return (
-    <div className="px-8 py-8 min-h-screen">
+    <div className="px-4 md:px-8 py-5 md:py-8 min-h-screen">
       {/* Header */}
-      <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="flex items-center justify-between mb-8">
+      <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="flex items-center justify-between mb-6 md:mb-8">
         <div>
-          <h1 className="text-2xl font-bold text-white">Warm Lead Alerts</h1>
-          <p className="text-slate-400 text-sm mt-1">
+          <h1 className="text-xl md:text-2xl font-bold text-white">Warm Lead Alerts</h1>
+          <p className="text-slate-400 text-xs md:text-sm mt-0.5 md:mt-1">
             {newCount > 0 ? (
               <><span className="text-green-400 font-semibold">{newCount} new warm leads</span> ready for your review</>
             ) : 'All warm leads have been processed'}
@@ -68,12 +68,12 @@ export default function WarmAlertsPage() {
       </motion.div>
 
       {/* Tabs */}
-      <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }} className="flex items-center bg-slate-800/60 border border-slate-700/50 rounded-xl p-1 gap-1 w-fit mb-8">
+      <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }} className="flex items-center bg-slate-800/60 border border-slate-700/50 rounded-xl p-1 gap-1 w-fit mb-6 md:mb-8">
         {TABS.map((t) => {
           const count = warmAlerts.filter((a) => statuses[a.id] === t.key).length
           return (
             <button key={t.key} onClick={() => setTab(t.key)}
-              className={cn('flex items-center gap-2 text-sm font-semibold px-5 py-2.5 rounded-lg transition-all duration-200 cursor-pointer',
+              className={cn('flex items-center gap-1.5 text-xs md:text-sm font-semibold px-3 md:px-5 py-2 md:py-2.5 rounded-lg transition-all duration-200 cursor-pointer min-h-[40px]',
                 tab === t.key ? 'bg-slate-700 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200')}>
               {t.label}
               {count > 0 && (
@@ -124,7 +124,7 @@ export default function WarmAlertsPage() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="fixed bottom-8 right-8 bg-green-500/10 border border-green-500/30 backdrop-blur-sm text-green-300 text-sm font-medium px-5 py-3.5 rounded-2xl flex items-center gap-3 shadow-xl z-50"
+            className="fixed bottom-4 md:bottom-8 left-4 right-4 md:left-auto md:right-8 md:w-auto bg-green-500/10 border border-green-500/30 backdrop-blur-sm text-green-300 text-sm font-medium px-5 py-3.5 rounded-2xl flex items-center gap-3 shadow-xl z-50"
           >
             <div className="w-6 h-6 rounded-full bg-green-500/20 border border-green-500/30 flex items-center justify-center flex-shrink-0">
               <Check className="w-3.5 h-3.5 text-green-400" />
@@ -159,7 +159,7 @@ function AlertCard({ alert, status, index, onAccept, onSchedule }: {
     >
       {/* Card header */}
       <div
-        className="p-5 cursor-pointer hover:bg-slate-700/20 transition-colors duration-150"
+        className="p-4 md:p-5 cursor-pointer hover:bg-slate-700/20 transition-colors duration-150"
         onClick={() => setExpanded(!expanded)}
       >
         <div className="flex items-start justify-between gap-4">
@@ -239,22 +239,22 @@ function AlertCard({ alert, status, index, onAccept, onSchedule }: {
 
               {/* CTAs */}
               {status === 'new' && (
-                <div className="flex gap-3 pt-1">
+                <div className="flex flex-wrap gap-3 pt-1">
                   <button
                     onClick={(e) => { e.stopPropagation(); onAccept() }}
-                    className="flex items-center gap-2 bg-gradient-to-r from-green-500 to-emerald-600 text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:from-green-400 hover:to-emerald-500 transition-all duration-200 shadow-lg shadow-green-900/30 cursor-pointer"
+                    className="flex items-center gap-2 bg-gradient-to-r from-green-500 to-emerald-600 text-white text-sm font-semibold px-4 py-2.5 rounded-xl hover:from-green-400 hover:to-emerald-500 transition-all duration-200 shadow-lg shadow-green-900/30 cursor-pointer min-h-[44px]"
                   >
                     <Check className="w-4 h-4" /> Accept Lead
                   </button>
                   <button
                     onClick={(e) => { e.stopPropagation(); onSchedule() }}
-                    className="flex items-center gap-2 bg-slate-700 border border-slate-600 text-slate-200 hover:text-white hover:border-slate-500 text-sm font-medium px-5 py-2.5 rounded-xl transition-all duration-200 cursor-pointer"
+                    className="flex items-center gap-2 bg-slate-700 border border-slate-600 text-slate-200 hover:text-white hover:border-slate-500 text-sm font-medium px-4 py-2.5 rounded-xl transition-all duration-200 cursor-pointer min-h-[44px]"
                   >
-                    <Calendar className="w-4 h-4" /> Schedule Call
+                    <Calendar className="w-4 h-4" /> Schedule
                   </button>
                   <button
                     onClick={(e) => e.stopPropagation()}
-                    className="flex items-center gap-2 bg-slate-700/50 border border-slate-700 text-slate-400 hover:text-slate-200 text-sm font-medium px-5 py-2.5 rounded-xl transition-all duration-200 cursor-pointer"
+                    className="flex items-center gap-2 bg-slate-700/50 border border-slate-700 text-slate-400 hover:text-slate-200 text-sm font-medium px-4 py-2.5 rounded-xl transition-all duration-200 cursor-pointer min-h-[44px]"
                   >
                     <MessageSquare className="w-4 h-4" /> View Chat
                   </button>
